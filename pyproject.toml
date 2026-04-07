@@ -1,7 +1,7 @@
 [project]
-name = "marvelx"
+name = "batch-api"
 version = "0.1.0"
-description = "Add your description here"
+description = "Simple API for batch processing of data using FastAPI and asyncpg."
 requires-python = ">=3.13"
 dependencies = [
     "asyncpg>=0.31.0",
@@ -16,5 +16,14 @@ dev = [
     "asyncpg-stubs>=0.31.2",
     "mypy>=1.20.0",
     "pytest>=9.0.2",
+    "pytest-asyncio>=1.3.0",
     "ruff>=0.15.9",
 ]
+
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.mypy]
+exclude = ["tests/"]
