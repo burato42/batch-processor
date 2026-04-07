@@ -1,23 +1,25 @@
-from typing import Annotated, Literal
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
 
-class DocumentCreation(BaseModel):
+class DocumentBase(BaseModel):
     policy_number: str = Field(
         pattern=r"^[A-Z]{2}\d{6}$",
         description="Policy number with format: AB123456 (2 letters followed by 6 digits)",
     )
     claim_amount: float = Field(gt=0, description="Claimed amount")
-    status: Annotated[
-        str, Literal["pending"], Field(description="The status must be 'pending'")
-    ]
 
 
-class DocumentResponse(DocumentCreation):
+class DocumentCreation(DocumentBase):
+    status: Literal["pending"] = Field(
+        default="pending",
+        description="The status must be 'pending'",
+    )
+
+
+class DocumentResponse(DocumentBase):
     id: int
-    status: Annotated[
-        str,
-        Literal["pending", "processing", "completed"],
-        Field(description="Document processing status"),
-    ]
+    status: Literal["pending", "processing", "completed"] = Field(
+        description="The status must be 'pending', 'processing', or 'completed'"
+    )
